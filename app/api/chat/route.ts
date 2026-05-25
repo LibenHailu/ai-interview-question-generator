@@ -35,10 +35,10 @@ export async function POST(req: Request) {
       // Prompt configuration for valid roles
       systemInstruction =
         "You are a helpful assistant that strictly outputs raw line-separated JSON data."
-      prompt = `Generate 5 challenging interview questions for a "${userRoleInput}".
+      prompt = `Generate 3 challenging interview questions for a "${userRoleInput}".
 
 Requirements:
-- Mix of 2 easy, 2 medium, and 1 hard questions
+- Mix of 1 easy, 1 medium, and 1 hard questions
 - Cover different areas relevant to the role
 - Include practical and theoretical questions
 - Questions should help prepare for real interviews
