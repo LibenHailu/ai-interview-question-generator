@@ -1,8 +1,5 @@
 import { Message } from "@/components/message"
-import {
-  GenerationStatus,
-  GenerationStage,
-} from "@/components/generation-status"
+import { GenerationStatus } from "@/components/generation-status"
 import { Copy, RefreshCw } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
@@ -10,11 +7,13 @@ import { UIDataTypes, UIMessage, UITools } from "ai"
 
 interface MessageListProps {
   messages: UIMessage<unknown, UIDataTypes, UITools>[]
+  isLoading: boolean
   onRegenerateMessage: ({ messageId }: { messageId: string }) => void
 }
 
 export function MessageList({
   messages,
+  isLoading,
   onRegenerateMessage,
 }: MessageListProps) {
   const [copying, setCopying] = useState<string | null>(null)
@@ -90,6 +89,7 @@ export function MessageList({
           )
         })
       )}
+      {isLoading && <GenerationStatus />}
     </div>
   )
 }
